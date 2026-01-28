@@ -7,6 +7,8 @@ import { NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
+export const dynamic = 'force-dynamic';
+
 // Get import history for a shop
 export async function GET(request: Request) {
     try {

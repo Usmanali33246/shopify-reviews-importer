@@ -3,6 +3,8 @@ import { createServerClient } from '@/lib/supabase';
 import { findProviderForUrl, filterReviewsByRating, demoProvider } from '@/lib/providers';
 import crypto from 'crypto';
 
+export const dynamic = 'force-dynamic';
+
 // Helper to generate content hash
 function generateContentHash(content: string): string {
     return crypto.createHash('md5').update(content).digest('hex');

@@ -8,6 +8,8 @@ import { NextResponse } from 'next/server';
 import { shopify } from '@/lib/shopify/config';
 import { createServerClient } from '@/lib/supabase';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const shop = searchParams.get('shop');

@@ -5,6 +5,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { shopify } from '@/lib/shopify/config';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: NextRequest) {
     const shop = request.nextUrl.searchParams.get('shop');
 
