@@ -16,20 +16,8 @@ const nextConfig = {
         ],
     },
 
-    // Security headers for Shopify embedding
-    async headers() {
-        return [
-            {
-                source: '/:path*',
-                headers: [
-                    {
-                        key: 'Content-Security-Policy',
-                        value: "frame-ancestors https://*.myshopify.com https://admin.shopify.com;",
-                    },
-                ],
-            },
-        ];
-    },
+    // Security headers are handled in middleware.ts to allow X-Frame-Options deletion
+    // async headers() { ... }
 };
 
 module.exports = nextConfig;
