@@ -1,0 +1,181 @@
+{% comment %}
+  Product Reviews App Block
+  Displays imported reviews on product pages
+{% endcomment %}
+
+<div class="review-importer-block" data-product-id="{{ product.id }}">
+  {% if block.settings.show_rating_summary %}
+    <div id="review-summary-{{ block.id }}" class="review-summary">
+      <div class="review-summary-loading">Loading reviews...</div>
+    </div>
+  {% endif %}
+
+  <div id="reviews-list-{{ block.id }}" class="reviews-list">
+    <div class="reviews-loading">
+      <span class="spinner"></span>
+    </div>
+  </div>
+
+  <div id="reviews-pagination-{{ block.id }}" class="reviews-pagination" style="display: none;">
+    <button class="load-more-btn">Load More Reviews</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const productId = {{ product.id | json }};
+    const blockId = {{ block.id | json }};
+    const reviewsPerPage = {{ block.settings.reviews_per_page | default: 10 }};
+    const showSummary = {{ block.settings.show_rating_summary }};
+    let currentPage = 1;
+
+    // App Proxy URL
+    const apiUrl = '/apps/review-importer/reviews';
+
+    async function fetchReviews(page = 1) {
+      try {
+        const response = await fetch(
+          `${apiUrl}?product_id=${productId}&page=${page}&limit=${reviewsPerPage}`
+        );
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.error('Failed to fetch reviews:', error);
+        return null;
+      }
+    }
+
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+          stars += '<span class="star filled">★</span>';
+        } else {
+          stars += '<span class="star">☆</span>';
+        }
+      }
+      return stars;
+    }
+
+    function renderSummary(stats) {
+      if (!stats || stats.total_reviews === 0) {
+        return '<p class="no-reviews">No reviews yet</p>';
+      }
+
+      return `
+        <div class="rating-overview">
+          <div class="average-rating">
+            <span class="rating-number">${stats.average_rating.toFixed(1)}</span>
+            <div class="stars">${renderStars(Math.round(stats.average_rating))}</div>
+            <span class="review-count">Based on ${stats.total_reviews} review${stats.total_reviews > 1 ? 's' : ''}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReview(review) {
+      const date = review.review_date ? new Date(review.review_date).toLocaleDateString() : '';
+      
+      return `
+        <div class="review-item">
+          <div class="review-header">
+            <div class="stars">${renderStars(review.rating)}</div>
+            ${review.verified_purchase ? '<span class="verified-badge">✓ Verified Purchase</span>' : ''}
+          </div>
+          ${review.title ? `<h4 class="review-title">${review.title}</h4>` : ''}
+          <p class="review-body">${review.body}</p>
+          <div class="review-meta">
+            ${review.author_name ? `<span class="author">${review.author_name}</span>` : ''}
+            ${date ? `<span class="date">${date}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadReviews(append = false) {
+      const data = await fetchReviews(currentPage);
+
+      if (!data) {
+        document.getElementById(`reviews-list-${blockId}`).innerHTML = 
+          '<p class="error">Failed to load reviews</p>';
+        return;
+      }
+
+      // Render summary
+      if (showSummary) {
+        document.getElementById(`review-summary-${blockId}`).innerHTML = 
+          renderSummary(data.stats);
+      }
+
+      // Render reviews
+      const reviewsHtml = data.reviews.map(renderReview).join('');
+      
+      if (append) {
+        const existingHtml = document.getElementById(`reviews-list-${blockId}`).innerHTML;
+        document.getElementById(`reviews-list-${blockId}`).innerHTML = existingHtml + reviewsHtml;
+      } else {
+        document.getElementById(`reviews-list-${blockId}`).innerHTML = 
+          reviewsHtml || '<p class="no-reviews">No reviews available</p>';
+      }
+
+      // Show/hide load more button
+      const paginationDiv = document.getElementById(`reviews-pagination-${blockId}`);
+      if (data.pagination.has_more) {
+        paginationDiv.style.display = 'block';
+      } else {
+        paginationDiv.style.display = 'none';
+      }
+    }
+
+    // Load more button handler
+    document.getElementById(`reviews-pagination-${blockId}`).addEventListener('click', function() {
+      currentPage++;
+      loadReviews(true);
+    });
+
+    // Initial load
+    loadReviews();
+  })();
+</script>
+
+<link rel="stylesheet" href="{{ 'reviews.css' | asset_url }}">
+
+{% schema %}
+{
+  "name": "Product Reviews",
+  "target": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "reviews_per_page",
+      "label": "Reviews per page",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating_summary",
+      "label": "Show rating summary",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "sort_order",
+      "label": "Sort order",
+      "options": [
+        {
+          "value": "recent",
+          "label": "Most recent"
+        },
+        {
+          "value": "highest",
+          "label": "Highest rated"
+        }
+      ],
+      "default": "recent"
+    }
+  ]
+}
+{% endschema %}

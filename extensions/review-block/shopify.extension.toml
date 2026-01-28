@@ -1,0 +1,40 @@
+name = "review-block"
+type = "theme"
+
+[[extensions]]
+name = "review-block"
+type = "theme"
+
+[extensions.settings]
+[[extensions.settings.blocks]]
+type = "app_block"
+name = "Product Reviews"
+target = "section"
+
+[extensions.settings.blocks.settings]
+[[extensions.settings.blocks.settings.inputs]]
+type = "range"
+id = "reviews_per_page"
+label = "Reviews per page"
+min = 5
+max = 50
+step = 5
+default = 10
+
+[[extensions.settings.blocks.settings.inputs]]
+type = "checkbox"
+id = "show_rating_summary"
+label = "Show rating summary"
+default = true
+
+[[extensions.settings.blocks.settings.inputs]]
+type = "select"
+id = "sort_order"
+label = "Sort order"
+default = "recent"
+[[extensions.settings.blocks.settings.inputs.options]]
+value = "recent"
+label = "Most recent"
+[[extensions.settings.blocks.settings.inputs.options]]
+value = "highest"
+label = "Highest rated"
