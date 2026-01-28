@@ -3,11 +3,12 @@
 // =========================================
 // Delete shop/customer data for compliance
 
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
 export async function deleteShopData(shopDomain: string): Promise<boolean> {
     try {
+        const supabase = createServerClient();
         // Get shop ID
         const { data: shop } = await supabase
             .from('shops')

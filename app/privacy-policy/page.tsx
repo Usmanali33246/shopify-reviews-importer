@@ -1,144 +1,143 @@
-# Privacy Policy
 
-    ** Last Updated: January 28, 2026 **
+import React from 'react';
 
-## Introduction
+export default function PrivacyPolicy() {
+    return (
+        <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+            <h1>Privacy Policy</h1>
+            <p><strong>Last Updated: January 28, 2026</strong></p>
 
-This Privacy Policy describes how Review Importer("we", "our", or "us") collects, uses, and protects information when you use our Shopify application.
+            <h2>Introduction</h2>
+            <p>This Privacy Policy describes how Review Importer ("we", "our", or "us") collects, uses, and protects information when you use our Shopify application.</p>
 
-## Information We Collect
+            <h2>Information We Collect</h2>
 
-### Shop Information
-    - Shop domain name
-        - Installation date and status
-            - App configuration settings
+            <h3>Shop Information</h3>
+            <ul>
+                <li>Shop domain name</li>
+                <li>Installation date and status</li>
+                <li>App configuration settings</li>
+            </ul>
 
-### Product Information
-    - Product IDs, titles, and handles
-        - Product metadata(for displaying review statistics)
+            <h3>Product Information</h3>
+            <ul>
+                <li>Product IDs, titles, and handles</li>
+                <li>Product metadata (for displaying review statistics)</li>
+            </ul>
 
-### Review Content
-    - Rating(1 - 5 stars)
-    - Review title and body text
-        - Public author display names(if available)
-    - Review dates
-        - Verification status
-            - Public media URLs(images / videos in reviews)
+            <h3>Review Content</h3>
+            <ul>
+                <li>Rating (1-5 stars)</li>
+                <li>Review title and body text</li>
+                <li>Public author display names (if available)</li>
+                <li>Review dates</li>
+                <li>Verification status</li>
+                <li>Public media URLs (images/videos in reviews)</li>
+            </ul>
 
-## Information We DO NOT Collect
+            <h2>Information We DO NOT Collect</h2>
+            <p>We are committed to privacy and <strong>DO NOT</strong> collect, store, or process:</p>
+            <ul>
+                <li>❌ Customer email addresses</li>
+                <li>❌ Customer phone numbers</li>
+                <li>❌ Customer physical addresses</li>
+                <li>❌ Payment information</li>
+                <li>❌ Order details</li>
+                <li>❌ Any personally identifiable customer information (PII)</li>
+            </ul>
 
-We are committed to privacy and ** DO NOT ** collect, store, or process:
+            <h2>How We Use Information</h2>
+            <p>We use the collected information to:</p>
+            <ol>
+                <li><strong>Provide Services</strong>: Import and display product reviews</li>
+                <li><strong>Analytics</strong>: Generate review statistics (average rating, count)</li>
+                <li><strong>Improvement</strong>: Enhance app functionality and user experience</li>
+            </ol>
 
-- ❌ Customer email addresses
-    - ❌ Customer phone numbers
-        - ❌ Customer physical addresses
-            - ❌ Payment information
-                - ❌ Order details
-                    - ❌ Any personally identifiable customer information(PII)
+            <h2>Data Storage</h2>
+            <ul>
+                <li>All data is stored securely in encrypted databases</li>
+                <li>We use Supabase (PostgreSQL) with industry-standard security</li>
+                <li>Data is isolated per shop (multi-tenant architecture)</li>
+                <li>Session data is encrypted and securely managed</li>
+            </ul>
 
-## How We Use Information
+            <h2>Data Retention</h2>
+            <ul>
+                <li><strong>Active Installations</strong>: Data is retained as long as the app is installed</li>
+                <li><strong>After Uninstall</strong>: Data is automatically deleted 48 hours after app uninstallation</li>
+                <li><strong>Manual Deletion</strong>: Merchants can delete all data anytime via app settings</li>
+            </ul>
 
-We use the collected information to:
+            <h2>Your Rights (GDPR Compliance)</h2>
+            <p>You have the right to:</p>
+            <ol>
+                <li><strong>Access</strong>: Request a copy of all your data</li>
+                <li><strong>Deletion</strong>: Request deletion of all your data</li>
+                <li><strong>Portability</strong>: Export your data in machine-readable format</li>
+            </ol>
 
-1. ** Provide Services **: Import and display product reviews
-2. ** Analytics **: Generate review statistics(average rating, count)
-3. ** Improvement **: Enhance app functionality and user experience
+            <h3>How to Exercise Your Rights</h3>
+            <ul>
+                <li><strong>In-App</strong>: Use the "Export Data" or "Delete All Data" buttons in Settings</li>
+                <li><strong>Email</strong>: Contact us at support@reviewimporter.com</li>
+                <li><strong>Shopify</strong>: We respond to all mandatory Shopify GDPR webhooks</li>
+            </ul>
 
-## Data Storage
+            <h2>Data Sharing</h2>
+            <p>We <strong>DO NOT</strong>:</p>
+            <ul>
+                <li>Sell your data to third parties</li>
+                <li>Share your data for marketing purposes</li>
+                <li>Use your data for purposes other than providing our service</li>
+            </ul>
 
-    - All data is stored securely in encrypted databases
-        - We use Supabase(PostgreSQL) with industry - standard security
-            - Data is isolated per shop(multi - tenant architecture)
-                - Session data is encrypted and securely managed
+            <p>We <strong>MAY</strong> share data:</p>
+            <ul>
+                <li>With Supabase (our hosting provider) for data storage</li>
+                <li>When required by law or valid legal process</li>
+            </ul>
 
-## Data Retention
+            <h2>Security</h2>
+            <p>We implement industry-standard security measures:</p>
+            <ul>
+                <li>HTTPS encryption for all data transmission</li>
+                <li>Encrypted database storage</li>
+                <li>Regular security updates</li>
+                <li>Access controls and authentication</li>
+                <li>HMAC verification for webhooks</li>
+            </ul>
 
-    - ** Active Installations **: Data is retained as long as the app is installed
-        - ** After Uninstall **: Data is automatically deleted 48 hours after app uninstallation
-            - ** Manual Deletion **: Merchants can delete all data anytime via app settings
+            <h2>Cookies and Tracking</h2>
+            <ul>
+                <li>We DO NOT use cookies for tracking</li>
+                <li>Session management uses Shopify-approved session tokens</li>
+                <li>No third-party analytics or tracking scripts</li>
+            </ul>
 
-## Your Rights(GDPR Compliance)
+            <h2>Children's Privacy</h2>
+            <p>Our service is not directed to children under 13. We do not knowingly collect information from children.</p>
 
-You have the right to:
+            <h2>Changes to This Policy</h2>
+            <p>We may update this policy occasionally. Changes will be posted on this page with an updated "Last Updated" date.</p>
 
-1. ** Access **: Request a copy of all your data
-2. ** Deletion **: Request deletion of all your data
-3. ** Portability **: Export your data in machine - readable format
+            <h2>Third-Party Services</h2>
+            <p>We use the following third-party services:</p>
+            <ul>
+                <li><strong>Shopify</strong>: E-commerce platform (covered by Shopify's privacy policy)</li>
+                <li><strong>Supabase</strong>: Database hosting (covered by Supabase's privacy policy)</li>
+            </ul>
 
-### How to Exercise Your Rights
+            <h2>Contact Us</h2>
+            <p>For privacy-related questions or requests:</p>
+            <ul>
+                <li><strong>Email</strong>: support@reviewimporter.com</li>
+                <li><strong>App Support</strong>: Via Shopify App Store listing</li>
+            </ul>
 
-    - ** In - App **: Use the "Export Data" or "Delete All Data" buttons in Settings
-        - ** Email **: Contact us at support @reviewimporter.com
-- ** Shopify **: We respond to all mandatory Shopify GDPR webhooks
+            <hr style={{ margin: '40px 0' }} />
 
-## Data Sharing
-
-We ** DO NOT **:
-- Sell your data to third parties
-    - Share your data for marketing purposes
-        - Use your data for purposes other than providing our service
-
-We ** MAY ** share data:
-- With Supabase(our hosting provider) for data storage
-    - When required by law or valid legal process
-
-## Security
-
-We implement industry - standard security measures:
-
-- HTTPS encryption for all data transmission
-    - Encrypted database storage
-        - Regular security updates
-            - Access controls and authentication
-                - HMAC verification for webhooks
-
-## Cookies and Tracking
-
-    - We DO NOT use cookies for tracking
-        - Session management uses Shopify - approved session tokens
-            - No third - party analytics or tracking scripts
-
-## Children's Privacy
-
-Our service is not directed to children under 13. We do not knowingly collect information from children.
-
-## Changes to This Policy
-
-We may update this policy occasionally.Changes will be posted on this page with an updated "Last Updated" date.
-
-## Third - Party Services
-
-We use the following third - party services:
-
-- ** Shopify **: E - commerce platform(covered by Shopify's privacy policy)
-                - ** Supabase **: Database hosting(covered by Supabase's privacy policy)
-
-## Contact Us
-
-For privacy - related questions or requests:
-
-- ** Email **: support@reviewimporter.com
-                - ** App Support **: Via Shopify App Store listing
-
-## Shopify - Specific Information
-
-This app complies with Shopify's App Store requirements:
-
-    - ✅ Implements all mandatory compliance webhooks
-        - ✅ Respects data deletion requests(GDPR)
-            - ✅ Provides data export functionality
-                - ✅ Does not store protected customer data
-
-## Legal Basis for Processing(GDPR)
-
-We process data based on:
-
-1. ** Contract **: To provide the service you've subscribed to
-2. ** Legitimate Interest **: To improve our service
-3. ** Compliance **: To meet legal obligations
-
----
-
-** Review Importer ** is committed to protecting your privacy and maintaining transparency about our data practices.
-
-* This privacy policy is part of our Terms of Service.*
+            <p><em>This privacy policy is part of our Terms of Service.</em></p>
+        </div>
+    );
+}

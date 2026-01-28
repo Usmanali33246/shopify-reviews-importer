@@ -3,7 +3,7 @@
 // =========================================
 // Core business logic for importing and managing reviews
 
-import { supabase } from './supabase';
+import { createServerClient } from './supabase';
 import { NormalizedReview, RatingFilter, generateContentHash } from './providers/types';
 import { logger } from './logger';
 import type { Review, Import } from './db/types';
@@ -23,6 +23,7 @@ export async function processReviews(
     skipped_duplicate: number;
     failed: number;
 }> {
+    const supabase = createServerClient();
     let imported = 0;
     let skipped_low_rating = 0;
     let skipped_duplicate = 0;
@@ -112,6 +113,7 @@ export async function updateProductMetafields(
     shopId: string
 ): Promise<void> {
     try {
+        const supabase = createServerClient();
         // Get review stats
         const { data } = await supabase
             .rpc('get_product_review_stats', {
@@ -153,6 +155,7 @@ export async function getProductReviews(
     limit: number = 20,
     visibleOnly: boolean = true
 ) {
+    const supabase = createServerClient();
     const offset = (page - 1) * limit;
 
     let query = supabase

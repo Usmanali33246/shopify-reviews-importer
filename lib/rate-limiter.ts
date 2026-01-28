@@ -3,7 +3,7 @@
 // =========================================
 // Prevents abuse by limiting requests per shop
 
-import { supabase } from './supabase';
+import { createServerClient } from './supabase';
 
 interface RateLimit {
     key: string;
@@ -38,6 +38,7 @@ export async function checkRateLimit(
     const windowStart = new Date(now.getTime() - config.window * 1000);
 
     try {
+        const supabase = createServerClient();
         // Count recent requests
         const { data, error } = await supabase
             .from('rate_limit_log')
@@ -84,6 +85,7 @@ export async function recordRequest(
     const key = `${limitType}:${shopId}`;
 
     try {
+        const supabase = createServerClient();
         await supabase
             .from('rate_limit_log')
             .insert({
@@ -105,6 +107,7 @@ export async function cleanupRateLimitLogs(): Promise<void> {
     cutoff.setHours(cutoff.getHours() - 2); // Keep 2 hours of data
 
     try {
+        const supabase = createServerClient();
         await supabase
             .from('rate_limit_log')
             .delete()

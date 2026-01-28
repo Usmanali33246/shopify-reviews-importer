@@ -3,10 +3,11 @@
 // =========================================
 // Export shop data for compliance
 
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 
 export async function exportShopData(shopDomain: string) {
     try {
+        const supabase = createServerClient();
         // Get shop
         const { data: shop } = await supabase
             .from('shops')

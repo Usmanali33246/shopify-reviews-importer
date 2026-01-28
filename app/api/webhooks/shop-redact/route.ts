@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateWebhookRequest } from '@/lib/webhooks/verify';
 import { deleteShopData } from '@/lib/compliance/data-deletion';
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: NextRequest) {
@@ -26,6 +26,7 @@ export async function POST(request: NextRequest) {
         // Delete ALL shop data
         const success = await deleteShopData(shopDomain);
 
+        const supabase = createServerClient();
         // Log the request
         await supabase.from('data_requests').insert({
             shop_domain: shopDomain,

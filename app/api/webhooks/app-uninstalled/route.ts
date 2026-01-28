@@ -5,7 +5,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { validateWebhookRequest } from '@/lib/webhooks/verify';
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: NextRequest) {
@@ -22,6 +22,7 @@ export async function POST(request: NextRequest) {
 
         logger.webhookReceived('app/uninstalled', shopDomain);
 
+        const supabase = createServerClient();
         // Mark shop as uninstalled
         const { error } = await supabase
             .from('shops')

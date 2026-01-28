@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAuthenticatedRequest } from '@/lib/shopify/session-tokens';
 import { validateRequest, updateReviewSchema } from '@/lib/validation';
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
 export async function PATCH(
@@ -28,6 +28,7 @@ export async function PATCH(
             return NextResponse.json({ error: validation.error }, { status: 400 });
         }
 
+        const supabase = createServerClient();
         // Get shop
         const { data: shopData } = await supabase
             .from('shops')
@@ -79,6 +80,7 @@ export async function DELETE(
 
         const reviewId = params.id;
 
+        const supabase = createServerClient();
         // Get shop
         const { data: shopData } = await supabase
             .from('shops')

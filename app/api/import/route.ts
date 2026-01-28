@@ -5,17 +5,30 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAuthenticatedRequest } from '@/lib/shopify/session-tokens';
+import { createServerClient } from '@/lib/supabase';
+import { shopify } from '@/lib/shopify/config';
 import { validateRequest, importRequestSchema } from '@/lib/validation';
 import { selectProvider, getProviderByName } from '@/lib/providers/registry';
 import { processReviews, updateProductMetafields } from '@/lib/review-processor';
 import { checkRateLimit, recordRequest } from '@/lib/rate-limiter';
-import { supabase } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
+import { z } from 'zod';
 
-export async function POST(request: NextRequest) {
+// Input validation schema
+const importSchema = z.object({
+    shop: z.string(),
+    productId: z.string(),
+    sourceUrl: z.string().url(),
+    ratingFilter: z.enum(['only_5', 'three_to_five', 'four_to_five']),
+    provider: z.string().optional(),
+});
+
+export async function POST(request: NextRequest) { // Keep NextRequest for now, as the user's snippet only shows the start
     const startTime = Date.now();
 
     try {
+        const supabase = createServerClient(); // Instantiate supabase locally
+
         // 1. Verify session token
         const { authenticated, shop, session } = await verifyAuthenticatedRequest(request);
 

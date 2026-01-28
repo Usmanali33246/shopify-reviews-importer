@@ -3,18 +3,22 @@
 // =========================================
 // Secure API endpoint for theme extension to fetch reviews
 
-import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { NextResponse } from 'next/server';
+import { createServerClient } from '@/lib/supabase';
+import { validateSignature } from '@/lib/shopify/app-proxy';
 import { logger } from '@/lib/logger';
 
-export async function GET(request: NextRequest) {
+export async function GET(request: Request) {
     try {
+        const supabase = createServerClient();
+        const { searchParams } = new URL(request.url);
+
         // App Proxy requests come from Shopify with special headers
         const shop = request.headers.get('x-shopify-shop-domain') ||
-            request.nextUrl.searchParams.get('shop');
-        const productId = request.nextUrl.searchParams.get('product_id');
-        const page = parseInt(request.nextUrl.searchParams.get('page') || '1');
-        const limit = Math.min(parseInt(request.nextUrl.searchParams.get('limit') || '10'), 50);
+            searchParams.get('shop');
+        const productId = searchParams.get('product_id');
+        const page = parseInt(searchParams.get('page') || '1');
+        const limit = Math.min(parseInt(searchParams.get('limit') || '10'), 50);
 
         if (!shop || !productId) {
             return NextResponse.json(

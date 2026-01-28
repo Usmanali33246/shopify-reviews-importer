@@ -6,7 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateWebhookRequest } from '@/lib/webhooks/verify';
 import { exportCustomerData } from '@/lib/compliance/data-export';
-import { supabase } from '@/lib/supabase';
+import { createServerClient } from '@/lib/supabase';
 import { logger } from '@/lib/logger';
 
 export async function POST(request: NextRequest) {
@@ -27,6 +27,7 @@ export async function POST(request: NextRequest) {
         // Export customer data
         const exportData = await exportCustomerData(customerId, shopDomain);
 
+        const supabase = createServerClient();
         // Log the request
         await supabase.from('data_requests').insert({
             shop_domain: shopDomain,

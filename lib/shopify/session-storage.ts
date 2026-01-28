@@ -4,8 +4,7 @@
 // App Store Ready: Persistent session storage
 
 import { Session } from '@shopify/shopify-api';
-import type { SessionStorage } from '@shopify/shopify-api/runtime';
-import { supabase } from '../supabase';
+import { createServerClient } from '../supabase';
 
 /**
  * Session table structure (create if needed):
@@ -23,11 +22,16 @@ import { supabase } from '../supabase';
  * );
  */
 
-export class SupabaseSessionStorage implements SessionStorage {
+export class SupabaseSessionStorage {
     private readonly tableName = 'shopify_sessions';
+
+    private getClient() {
+        return createServerClient();
+    }
 
     async storeSession(session: Session): Promise<boolean> {
         try {
+            const supabase = this.getClient();
             const sessionData = {
                 id: session.id,
                 shop: session.shop,
@@ -58,6 +62,7 @@ export class SupabaseSessionStorage implements SessionStorage {
 
     async loadSession(id: string): Promise<Session | undefined> {
         try {
+            const supabase = this.getClient();
             const { data, error } = await supabase
                 .from(this.tableName)
                 .select('*')
@@ -96,6 +101,7 @@ export class SupabaseSessionStorage implements SessionStorage {
 
     async deleteSession(id: string): Promise<boolean> {
         try {
+            const supabase = this.getClient();
             const { error } = await supabase
                 .from(this.tableName)
                 .delete()
@@ -115,6 +121,7 @@ export class SupabaseSessionStorage implements SessionStorage {
 
     async deleteSessions(ids: string[]): Promise<boolean> {
         try {
+            const supabase = this.getClient();
             const { error } = await supabase
                 .from(this.tableName)
                 .delete()
@@ -134,6 +141,7 @@ export class SupabaseSessionStorage implements SessionStorage {
 
     async findSessionsByShop(shop: string): Promise<Session[]> {
         try {
+            const supabase = this.getClient();
             const { data, error } = await supabase
                 .from(this.tableName)
                 .select('*')
